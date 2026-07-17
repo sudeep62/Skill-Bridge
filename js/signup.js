@@ -100,7 +100,7 @@ document.getElementById('signup-form').addEventListener('submit', async function
 
     // API Call
     try {
-        const response = await fetch('http://localhost:3000/api/signup', {
+        const response = await fetch('https://skill-bridge-v9n8.onrender.com/api/signup', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -111,17 +111,25 @@ document.getElementById('signup-form').addEventListener('submit', async function
             })
         });
 
-        const data = await response.json();
+        let data = {};
+        try {
+            data = await response.json();
+        } catch (parseError) {
+            data = { message: await response.text() || "Signup failed" };
+        }
 
         if (response.ok) {
             document.getElementById('success-modal').style.display = 'flex';
             setTimeout(() => window.location.href = 'login.html', 2500);
         } else {
-            showErrorMessage(data.message || "Signup failed");
+            const msg = data.message || "Signup failed";
+            showErrorMessage(msg);
             authCard.classList.add('shake');
+            console.error("Signup failed:", response.status, msg);
         }
     } catch (error) {
-        showErrorMessage("Server connection error.");
+        console.error("Signup request error:", error);
+        showErrorMessage("Server connection error. Please try again later.");
     }
 });
 

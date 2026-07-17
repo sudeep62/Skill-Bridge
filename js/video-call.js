@@ -49,7 +49,7 @@ if (remoteUserLabel) {
   remoteUserLabel.textContent = userRole === "Student" ? "Mentor" : "Student";
 }
 
-const socket = window.socket || io("http://localhost:3000", { auth: { token: localStorage.getItem("token") } });
+const socket = window.socket || io("https://skill-bridge-v9n8.onrender.com", { auth: { token: localStorage.getItem("token") } });
 
 // --- START: Mock Media Stream Fallback ---
 function getMockUserMedia() {
@@ -800,7 +800,7 @@ if (videoReviewForm) {
 
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch("http://localhost:3000/api/reviews", {
+      const res = await fetch("https://skill-bridge-v9n8.onrender.com/api/reviews", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

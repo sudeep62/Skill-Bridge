@@ -7,7 +7,7 @@ if (!token || !currentUser) {
 
 // Socket.io initialization
 // Socket.io initialization
-const socket = window.socket || io("http://localhost:3000", { auth: { token } });
+const socket = window.socket || io("https://skill-bridge-v9n8.onrender.com", { auth: { token } });
 if (!window.socket) {
   window.socket = socket;
   socket.emit("joinChat");
@@ -109,7 +109,7 @@ function markConversationRead(contactId) {
 ================================= */
 async function loadContacts() {
   try {
-    const response = await fetch("http://localhost:3000/api/chat/contacts", {
+    const response = await fetch("https://skill-bridge-v9n8.onrender.com/api/chat/contacts", {
       headers: { Authorization: `Bearer ${token}` },
     });
 
@@ -190,7 +190,7 @@ async function loadContacts() {
 ================================= */
 async function markAllAsSeenOnServer(contactId) {
   try {
-    const response = await fetch("http://localhost:3000/api/chat/mark-all-seen", {
+    const response = await fetch("https://skill-bridge-v9n8.onrender.com/api/chat/mark-all-seen", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -245,7 +245,7 @@ function selectContact(contactId) {
     callBtn.href = "#";
     callBtn.onclick = async (event) => {
       event.preventDefault();
-      const response = await fetch(`http://localhost:3000/api/bookings/active-between/${contactId}`, {
+      const response = await fetch(`https://skill-bridge-v9n8.onrender.com/api/bookings/active-between/${contactId}`, {
       headers: { Authorization: `Bearer ${token}` }
       });
       const data = response.ok ? await response.json() : {};
@@ -264,7 +264,7 @@ async function loadChatHistory(contactId) {
 
   try {
     const response = await fetch(
-      `http://localhost:3000/api/chat/history/${contactId}`,
+      `https://skill-bridge-v9n8.onrender.com/api/chat/history/${contactId}`,
       {
         headers: { Authorization: `Bearer ${token}` },
       },
@@ -408,7 +408,7 @@ chatForm.addEventListener("submit", async (e) => {
   };
 
   try {
-    const response = await fetch("http://localhost:3000/api/chat/send", {
+    const response = await fetch("https://skill-bridge-v9n8.onrender.com/api/chat/send", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -456,7 +456,7 @@ fileInput.addEventListener("change", (e) => {
     };
 
     try {
-      const response = await fetch("http://localhost:3000/api/chat/send", {
+      const response = await fetch("https://skill-bridge-v9n8.onrender.com/api/chat/send", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

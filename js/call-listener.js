@@ -4,7 +4,7 @@ const callUser = JSON.parse(localStorage.getItem('currentUser'));
 
 if (callToken && callUser) {
     // Only initialize socket if not already initialized
-    const callSocket = window.socket || io('http://localhost:3000', { auth: { token: callToken } });
+    const callSocket = window.socket || io('https://skill-bridge-v9n8.onrender.com', { auth: { token: callToken } });
     
     if (!window.socket) {
         window.socket = callSocket;
@@ -13,7 +13,7 @@ if (callToken && callUser) {
     // --- Unread Message Badge Logic ---
     async function updateUnreadBadge() {
         try {
-            const response = await fetch('http://localhost:3000/api/chat/unread-count', {
+            const response = await fetch('https://skill-bridge-v9n8.onrender.com/api/chat/unread-count', {
                 headers: { 'Authorization': `Bearer ${callToken}` }
             });
             if (response.ok) {

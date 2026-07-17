@@ -21,7 +21,7 @@ window.showToast = function showToast(msg) {
 window.payNow = async function (bookingId, amount) {
     try {
         // 1. Create order from backend
-        const res = await fetch("http://localhost:3000/api/payments/razorpay/order", {
+        const res = await fetch("https://skill-bridge-v9n8.onrender.com/api/payments/razorpay/order", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -50,7 +50,7 @@ window.payNow = async function (bookingId, amount) {
             handler: async function (response) {
                 // 3. Verify payment
                 const verifyRes = await fetch(
-                    "http://localhost:3000/api/payments/razorpay/verify",
+                    "https://skill-bridge-v9n8.onrender.com/api/payments/razorpay/verify",
                     {
                         method: "POST",
                         headers: {
@@ -110,7 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     async function loadPaymentPage(bookingId) {
         try {
-            const res = await fetch(`http://localhost:3000/api/bookings/${bookingId}`, {
+            const res = await fetch(`https://skill-bridge-v9n8.onrender.com/api/bookings/${bookingId}`, {
                 headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
             });
             const booking = await res.json();

@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
     async function loadIncomingRequests() {
         const list = document.getElementById('requests-list');
         try {
-            const res = await fetch(`http://localhost:3000/api/bookings/mentor/${user.id}`, {
+            const res = await fetch(`https://skill-bridge-v9n8.onrender.com/api/bookings/mentor/${user.id}`, {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             const requests = await res.json();
@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.updateStatus = async function(bookingId, newStatus) {
     try {
-        const res = await fetch(`http://localhost:3000/api/bookings/${bookingId}`, {
+        const res = await fetch(`https://skill-bridge-v9n8.onrender.com/api/bookings/${bookingId}`, {
             method: 'PATCH',
             headers: { 
                 'Content-Type': 'application/json', 
@@ -171,7 +171,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!activeList || !historyList) return;
 
         try {
-            const res = await fetch(`http://localhost:3000/api/bookings/mentor/${user.id}`, {
+            const res = await fetch(`https://skill-bridge-v9n8.onrender.com/api/bookings/mentor/${user.id}`, {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             const bookings = await res.json();
@@ -233,7 +233,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // === 6. PROFILE DATA LOAD & SAVE ===
     async function loadUserProfile() {
         try {
-            const response = await fetch('http://localhost:3000/api/users/profile', {
+            const response = await fetch('https://skill-bridge-v9n8.onrender.com/api/users/profile', {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             if (response.ok) {
@@ -276,7 +276,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
             saveBtn.textContent = "Saving...";
-            const res = await fetch('http://localhost:3000/api/users/profile', {
+            const res = await fetch('https://skill-bridge-v9n8.onrender.com/api/users/profile', {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
                 body: JSON.stringify(body)
@@ -350,7 +350,7 @@ document.addEventListener('DOMContentLoaded', () => {
         reviewsList.innerHTML = '<p>Loading reviews...</p>';
         
         try {
-            const res = await fetch(`http://localhost:3000/api/reviews/mentor/${user.id}`);
+            const res = await fetch(`https://skill-bridge-v9n8.onrender.com/api/reviews/mentor/${user.id}`);
             const data = await res.json();
             
             // Render Stats

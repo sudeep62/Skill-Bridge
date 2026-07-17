@@ -350,9 +350,24 @@ io.on("connection", (socket) => {
 
 // --- Database & Schema ---
 mongoose
-  .connect(process.env.MONGO_URI || process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/skillbridge")
+  .connect(
+    process.env.MONGO_URI ||
+      process.env.MONGODB_URI ||
+      process.env.MONGODB_URL ||
+      "mongodb://127.0.0.1:27017/skillbridge",
+    {
+      serverSelectionTimeoutMS: 15000,
+      connectTimeoutMS: 15000,
+      socketTimeoutMS: 45000,
+    },
+  )
   .then(() => console.log("✅ Connected to MongoDB"))
-  .catch((err) => console.error("❌ MongoDB Connection Error:", err));
+  .catch((err) => {
+    console.error("❌ MongoDB Connection Error:", err);
+    console.error(
+      "➡️ Set MONGO_URI / MONGODB_URI in your Render environment and whitelist Render's IPs in MongoDB Atlas.",
+    );
+  });
 
 const userSchema = new mongoose.Schema({
   name: {
@@ -489,20 +504,40 @@ const authenticateToken = (req, res, next) => {
 
 app.post("/api/signup", async (req, res) => {
   try {
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({
+        message: "Database is unavailable right now. Please try again later.",
+      });
+    }
+
     const { name, email, password, role } = req.body;
+    if (!name || !email || !password || !role) {
+      return res.status(400).json({ message: "Name, email, password and role are required." });
+    }
+
     const hashedPassword = await bcrypt.hash(password, 10);
     const user = new User({ name, email, password: hashedPassword, role });
     await user.save();
     res.status(201).json({ message: "User registered successfully!" });
   } catch (err) {
-    if (err.code === 11000)
-      return res.status(400).json({ message: "Email already exists." });
-    res.status(400).json({ message: err.message });
+    console.error("Signup error:", err);
+    if (err?.code === 11000) {
+      return res.status(409).json({ message: "Email already exists." });
+    }
+    res.status(503).json({
+      message: "Signup failed. The database connection is unavailable or the request is invalid.",
+    });
   }
 });
 
 app.post("/api/login", async (req, res) => {
   try {
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({
+        message: "Database is unavailable right now. Please try again later.",
+      });
+    }
+
     const { email, password } = req.body;
     const user = await User.findOne({ email });
     if (!user || !(await bcrypt.compare(password, user.password))) {
@@ -518,7 +553,8 @@ app.post("/api/login", async (req, res) => {
       user: { id: user._id, name: user.name, role: user.role },
     });
   } catch (err) {
-    res.status(500).json({ message: "Server error during login" });
+    console.error("Login error:", err);
+    res.status(503).json({ message: "Server error during login" });
   }
 });
 

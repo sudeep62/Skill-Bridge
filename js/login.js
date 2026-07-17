@@ -12,13 +12,18 @@ document.addEventListener('DOMContentLoaded', () => {
         const password = passwordInput.value;
 
         try {
-            const response = await fetch('http://localhost:3000/api/login', {
+            const response = await fetch('https://skill-bridge-v9n8.onrender.com/api/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, password })
             });
 
-            const data = await response.json();
+            let data = {};
+            try {
+                data = await response.json();
+            } catch (parseError) {
+                data = { message: await response.text() || "Invalid email or password" };
+            }
 
             if (response.ok) {
                 // SUCCESS: Save 'Session' to LocalStorage
@@ -31,7 +36,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     : 'student-profile.html';
             } else {
                 // FAILURE: DB rejected credentials
-                errorElement.textContent = data.message || "Invalid email or password";
+                const msg = data.message || "Invalid email or password";
+                errorElement.textContent = msg;
                 errorElement.style.display = "block";
 
                 // 1. Shake the whole card
@@ -47,10 +53,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 setTimeout(() => {
                     authCard.classList.remove('shake');
                 }, 400);
+
+                console.error("Login failed:", response.status, msg);
             }
         } catch (err) {
             console.error("Connection error:", err);
-            alert("Cannot connect to server. Is your Node.js app running?");
+            errorElement.textContent = "Cannot connect to server. Please try again later.";
+            errorElement.style.display = "block";
         }
     });
 

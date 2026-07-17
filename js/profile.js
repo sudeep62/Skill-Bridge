@@ -28,7 +28,7 @@ window.openReview = async function(mentorId, mentorName) {
     modal.style.display = 'flex';
     
     try {
-        const res = await fetch(`http://localhost:3000/api/reviews/mentor/${mentorId}`);
+        const res = await fetch(`https://skill-bridge-v9n8.onrender.com/api/reviews/mentor/${mentorId}`);
         const data = await res.json();
         
         // Render Stats
@@ -248,7 +248,7 @@ uploadInput.addEventListener('change', () => {
 
         mentorGrid.innerHTML = '<p>Finding mentors...</p>';
         try {
-            const response = await fetch('http://localhost:3000/api/users/mentors');
+            const response = await fetch('https://skill-bridge-v9n8.onrender.com/api/users/mentors');
             allMentors = await response.json();
             renderMentors(allMentors);
         } catch (error) {
@@ -331,7 +331,7 @@ uploadInput.addEventListener('change', () => {
     async function loadUserProfile() {
         try {
             const token = localStorage.getItem('token');
-            const response = await fetch('http://localhost:3000/api/users/profile', {
+            const response = await fetch('https://skill-bridge-v9n8.onrender.com/api/users/profile', {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             if (response.ok) {
@@ -365,7 +365,7 @@ uploadInput.addEventListener('change', () => {
 
         try {
             saveBtn.textContent = "Saving...";
-            const res = await fetch('http://localhost:3000/api/users/profile', {
+            const res = await fetch('https://skill-bridge-v9n8.onrender.com/api/users/profile', {
                 method: 'PUT',
                 headers: { 
                     'Content-Type': 'application/json',
@@ -441,7 +441,7 @@ uploadInput.addEventListener('change', () => {
         historyList.innerHTML = '';
 
         try {
-            const res = await fetch('http://localhost:3000/api/bookings/my-sessions', {
+            const res = await fetch('https://skill-bridge-v9n8.onrender.com/api/bookings/my-sessions', {
                 headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
             });
             const bookings = await res.json();
@@ -536,7 +536,7 @@ uploadInput.addEventListener('change', () => {
     window.updateStudentStatus = async function(bookingId, newStatus) {
         if (!confirm("Are you sure you want to cancel this request?")) return;
         try {
-            const res = await fetch(`http://localhost:3000/api/bookings/${bookingId}`, {
+            const res = await fetch(`https://skill-bridge-v9n8.onrender.com/api/bookings/${bookingId}`, {
                 method: 'PATCH',
                 headers: { 
                     'Content-Type': 'application/json', 
@@ -585,7 +585,7 @@ uploadInput.addEventListener('change', () => {
                     modalSubmitBtn.innerText = "Sending Request...";
                 }
                 
-                const response = await fetch('http://localhost:3000/api/bookings', {
+                const response = await fetch('https://skill-bridge-v9n8.onrender.com/api/bookings', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
