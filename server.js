@@ -42,7 +42,7 @@ const razorpayInstance = new Razorpay({
 });
 
 const allowedOrigins = [
-  "skill-bridge-frontend-xi.vercel.app",
+  "https://skill-bridge-frontend-xi.vercel.app/",
   "http://localhost:3000",
 ];
 
